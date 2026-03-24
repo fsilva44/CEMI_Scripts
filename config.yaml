@@ -1,0 +1,52 @@
+# ============================================================
+# Salary Receipt Agent — Configuration
+# ============================================================
+# Copy this file, fill in your values, and keep credentials.json safe.
+
+google_drive:
+  # ID of the Drive folder the agent will watch for new Excel files.
+  # Open the folder in your browser; the ID is the last segment of the URL:
+  #   https://drive.google.com/drive/folders/<FOLDER_ID_HERE>
+  watch_folder_id: "PASTE_YOUR_WATCH_FOLDER_ID_HERE"
+
+  # (Optional) ID of the folder where generated PDFs will be uploaded.
+  # Leave blank to auto-create a subfolder named 'salary_receipts' inside
+  # the watch folder.
+  output_folder_id: ""
+
+  # Name of the auto-created output subfolder (used only when output_folder_id is blank).
+  output_subfolder_name: "salary_receipts"
+
+  # How often (in seconds) the agent checks the watch folder for new files.
+  poll_interval_seconds: 60
+
+  # OAuth 2.0 credentials downloaded from Google Cloud Console.
+  # See SETUP.md for step-by-step instructions.
+  credentials_file: "credentials.json"
+
+  # Token file created automatically after the first successful OAuth login.
+  token_file: "token.json"
+
+  # JSON file that tracks which Drive files have already been processed,
+  # so the agent won't regenerate receipts for the same file twice.
+  state_file: ".processed_files.json"
+
+
+company:
+  # Company name shown in the PDF header.
+  name: "CEMI"
+
+  # Full address shown under the company name.
+  address: "Your Street, City, Country"
+
+  # (Optional) Path to a company logo image (PNG or JPG).
+  # Leave blank if you don't have one.
+  logo_path: ""
+
+
+salary_receipt:
+  # Currency symbol used when formatting monetary values.
+  currency_symbol: "$"
+
+  # Local directory where generated PDFs are saved before being uploaded.
+  local_output_dir: "output/receipts"
